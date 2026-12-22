@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Import materials</h1>
+<form method="post" enctype="multipart/form-data" class="card">{{csrf $}}{{formerror .D}}
+<p>One material per line: code, name, lot required (yes or no). Commas or semicolons separate the columns. A code that exists already is changed. If one line is wrong, nothing is imported.</p>
+<pre>code,name,lot
+SUGAR,White sugar,yes</pre>
+<div class="field gap"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,text/csv,text/plain"></div>
+{{textarea .D "text" "Or paste the lines"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/materials">Cancel</a></div></form>{{end}}

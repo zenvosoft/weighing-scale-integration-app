@@ -1,0 +1,9 @@
+{{define "content"}}
+<div class="page-head"><h1>Weight {{.D.ID}} {{if .D.Valid}}{{badge "good" "Valid"}}{{else}}{{badge "muted" "Void"}}{{end}}{{if .D.Manual}} {{badge "warn" "Typed"}}{{end}}</h1><div class="actions"><button class="ghost" type="button" data-print>Print ticket</button></div></div>
+<section class="card ticket"><p class="net">{{.D.Show .D.NetKg}} <span class="hint">net</span></p>
+<dl class="facts"><dt>Gross</dt><dd>{{.D.Show .D.GrossKg}}</dd><dt>Tare</dt><dd>{{.D.Show .D.TareKg}}{{if eq .D.TareFrom "container"}}, container {{.D.Container.Label}}{{else if eq .D.TareFrom "scale"}}, weighed on the scale{{else if eq .D.TareFrom "indicator"}}, already taken off by the scale{{end}}</dd>
+<dt>Order</dt><dd><a href="/orders/{{.D.OrderID}}">{{.D.Order.Label}}</a></dd><dt>What</dt><dd>{{.D.What}}</dd><dt>{{if .D.LineID}}Lot{{else}}Finished container{{end}}</dt><dd>{{if .D.Lot}}{{.D.Lot}}{{else}}–{{end}}</dd>
+<dt>Scale</dt><dd>{{if .D.ScaleID}}<a href="/scales/{{.D.ScaleID}}">{{.D.Scale.Label}}</a>{{else}}not connected{{end}}</dd><dt>Weighed</dt><dd>{{datetime .D.ReadAt}} {{clock .D.ReadAt}}, by {{.D.By}}</dd>{{if .D.Raw}}<dt>Text from the scale</dt><dd><code>{{.D.Raw}}</code></dd>{{end}}{{if .D.Note}}<dt>Remark</dt><dd>{{.D.Note}}</dd>{{end}}
+{{if not .D.Valid}}<dt>Made void</dt><dd>{{datetime .D.VoidAt}} by {{.D.VoidBy}}: {{.D.VoidReason}}</dd>{{end}}</dl></section>
+{{if and .D.Valid .D.Order.Running (can $ "operator")}}<section class="card"><h2>Make void</h2><p class="hint">A weight is never changed. Make it void and weigh again. Only the person who recorded it or a production lead can do this.</p>
+<form method="post" action="/weights/{{.D.ID}}/void" data-confirm="Make this weight void?">{{csrf $}}<div class="field"><label for="reason">Reason</label><input id="reason" name="reason" maxlength="200" required></div><button class="danger" type="submit">Make void</button></form></section>{{end}}{{end}}

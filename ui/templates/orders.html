@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Orders</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/orders/new">New order</a></div>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Number or product" aria-label="Search"><select name="status" aria-label="State"><option value="">Any state</option>{{range .D.States}}<option value="{{.Value}}"{{if eq .Value $.D.Status}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Filter</button></form>
+{{template "orderrows" .D.Orders}}{{pager .D.Pager}}{{end}}

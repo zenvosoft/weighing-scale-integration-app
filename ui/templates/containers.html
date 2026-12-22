@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Containers</h1>{{if can $ "supervisor"}}<div class="actions"><a class="button" href="/containers/new">Add container</a></div>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th class="num">Empty weight</th><th>Entered</th><th></th></tr></thead><tbody>
+{{range .D}}<tr><td>{{if can $ "supervisor"}}<a href="/containers/{{.ID}}/edit">{{.Code}}</a>{{else}}{{.Code}}{{end}}</td><td>{{.Name}}</td><td class="num">{{.TareKg}} kg</td><td>{{date .SetAt}}</td><td>{{if not .Active}}{{badge "muted" "Not in use"}}{{end}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No containers yet.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">A new empty weight applies to later records only. Containers that wear or stay dirty should be weighed empty each time with "Take tare".</p>{{end}}

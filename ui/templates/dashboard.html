@@ -1,0 +1,15 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if or (not .D.Scales) (not .D.Recipes)}}<section class="card"><h2>Start here</h2><ol><li>Add the <a href="/scales">scales</a>. To try the application without one, turn on the practice scale in the <a href="/settings">settings</a>.</li><li>Add the <a href="/materials">materials</a> and the <a href="/containers">containers</a> with their empty weight.</li><li>Write a <a href="/recipes">recipe</a>.</li><li>Plan an <a href="/orders">order</a> and weigh.</li></ol></section>{{end}}
+<div id="live" data-refresh="3">
+<div class="stats">
+<div class="stat"><strong>{{.D.Running}}</strong><span>orders to do</span></div>
+<div class="stat"><strong>{{.D.Today}}</strong><span>weights recorded today</span></div>
+<div class="stat{{if .D.Void}} warn{{end}}"><strong>{{.D.Void}}</strong><span>of them void</span></div>
+<div class="stat{{if .D.Typed}} warn{{end}}"><strong>{{.D.Typed}}</strong><span>of them typed by hand</span></div>
+<div class="stat{{if .D.Accepted}} warn{{end}}"><strong>{{.D.Accepted}}</strong><span>lines accepted outside the limits today</span></div>
+</div>
+{{range .D.CalSoon}}<p class="notice">Calibration of <a href="/scales/{{.ID}}">{{.Label}}</a> is valid until {{date .CalDue}}.</p>{{end}}
+<div class="board">{{range .D.Scales}}<section class="card {{.Kind}}"><h2><a href="/scales/{{.Scale.ID}}">{{.Scale.Label}}</a> {{badge .Kind .State}}</h2>{{template "display" .}}{{if .Block}}<p class="hint">{{.Block}}</p>{{end}}{{if .Scale.TareKg}}<p class="hint">Tare {{.Scale.Show .Scale.TareKg}}, {{ago .Scale.TareAt}}</p>{{end}}</section>{{end}}</div>
+</div>
+<h2>Next orders</h2>{{template "orderrows" .D.Orders}}{{end}}

@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>Settings</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D}}
+<fieldset><legend>Weighing</legend>{{input .D "min_divisions" "Divisions of the scale that must fit in the tolerance on each side" "number" "min=0" "step=any"}}
+<p class="hint">With 1, a scale with 10 g steps can weigh an ingredient with a tolerance of ±10 g or more. A higher number asks for a finer scale. Empty turns the test off.</p>
+{{checkbox .D "allow_manual" "Production leads may type a weight when a scale cannot send it"}}</fieldset>
+<fieldset><legend>Practice scale</legend>{{input .D "practice_port" "Port on this computer, empty for off" "number" "min=1024" "max=65535"}}</fieldset>
+<button type="submit">Save</button></form>{{end}}

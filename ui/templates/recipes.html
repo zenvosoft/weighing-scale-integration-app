@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Recipes</h1><div class="actions">{{if .D.All}}<a class="button ghost" href="/recipes">Current versions</a>{{else}}<a class="button ghost" href="/recipes?all=1">All versions</a>{{end}}{{if can $ "supervisor"}}<a class="button" href="/recipes/new">New recipe</a>{{end}}</div></div>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Name</th><th class="num">Version</th><th class="num">Batch</th><th class="num">Ingredients</th><th>Saved</th><th></th></tr></thead><tbody>
+{{range .D.Recipes}}<tr><td><a href="/recipes/{{.ID}}">{{.Product}}</a></td><td>{{.Name}}</td><td class="num">{{.Revision}}</td><td class="num">{{.BatchKg}} kg</td><td class="num">{{len .Lines}}</td><td>{{date .CreatedAt}}</td><td>{{if not .Active}}{{badge "muted" "Not in use"}}{{end}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No recipes yet.</td></tr>{{end}}</tbody></table></div>{{end}}

@@ -1,0 +1,44 @@
+/* Styles specific to the weighing application. */
+.steps{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:1000px;margin:0 auto 4rem;background:var(--line);border:1px solid var(--line)}
+.steps div{background:#fff;padding:1.25rem}
+.steps strong{display:block;color:var(--accent);font-size:1.15rem}
+.notice{padding:.6rem .9rem;border-radius:8px;margin:.75rem 0;background:var(--warn-bg);color:var(--warn)}
+.board{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));margin-bottom:1rem}
+.board .card{margin:0;border-top:4px solid var(--line)}
+.board .card.good{border-top-color:var(--good)}
+.board .card.bad{border-top-color:var(--bad)}
+.board .card.warn{border-top-color:#d97706}
+.board p{margin:.5rem 0}
+.display{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;background:#17210f;color:#d9f99d;border-radius:8px;padding:.7rem 1rem;margin:.5rem 0}
+.display .value{font-family:ui-monospace,Consolas,monospace;font-size:1.7rem;font-weight:600;white-space:nowrap}
+.display .value.old{opacity:.45}
+.display .value.red{color:#fca5a5}
+.display .hint{color:#a3b18a}
+.bench{display:grid;gap:1rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin:1rem 0}
+.bench .display .value{font-size:2.3rem}
+.bench p{margin:.5rem 0}
+.scalebar{position:relative;height:30px;background:#e8ecf0;border-radius:6px;overflow:hidden;margin:.6rem 0}
+.scalebar span{position:absolute;top:0;bottom:0}
+.scalebar .band{background:#bbf7d0;border-left:2px solid var(--good);border-right:2px solid var(--good);box-sizing:border-box}
+.scalebar .fill{left:0;top:9px;bottom:9px;background:#d97706}
+.bench.good .fill{background:var(--good)}
+.bench.high .fill{background:var(--bad)}
+.weigh{margin-top:1rem;border-top:4px solid var(--accent)}
+.weigh details{margin-top:1rem}
+.record{border-top:1px solid var(--line);padding-top:1rem}
+.big{font-size:1.15rem;padding:.8rem 1.6rem;margin:.75rem 0}
+.void td{color:#6b7280;text-decoration:line-through}
+.void td:last-child,.void td:first-child{text-decoration:none}
+.ticket .net{font-size:2.4rem;font-weight:700;margin:.2rem 0 1rem}
+.nowrap{white-space:nowrap}
+.gap{margin-top:1rem}
+textarea.code{font-family:ui-monospace,Consolas,monospace;min-height:10rem}
+.codes{list-style:none;padding:0;font-family:ui-monospace,Consolas,monospace}
+pre{background:#eef1f4;padding:1rem;border-radius:8px;overflow:auto;margin:0}
+code{background:#eef1f4;padding:.1rem .35rem;border-radius:4px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 1rem;padding:1rem}
+legend{font-weight:600;padding:0 .4rem}
+.history{margin:0;padding-left:1.1rem}
+.filters .field{margin:0}
+@media print{.weigh{display:none}}

@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Materials</h1>{{if can $ "supervisor"}}<div class="actions"><a class="button" href="/materials/new">Add material</a><a class="button ghost" href="/materials/import">Import</a></div>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Code or name" aria-label="Search"><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Lot</th><th></th></tr></thead><tbody>
+{{range .D.Materials}}<tr><td>{{if can $ "supervisor"}}<a href="/materials/{{.ID}}/edit">{{.Code}}</a>{{else}}{{.Code}}{{end}}</td><td>{{.Name}}</td><td>{{if .NeedLot}}required{{else}}optional{{end}}</td><td>{{if not .Active}}{{badge "muted" "Not in use"}}{{end}}</td></tr>{{else}}<tr><td colspan="4" class="empty">No materials found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}{{end}}

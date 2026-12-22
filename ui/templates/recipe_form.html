@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>{{.D.Title}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{if not .D.Known}}{{input .D.F "product" "Product code" "text" "required" "maxlength=30"}}{{end}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "batch_kg" "These quantities make, kg" "number" "required" "min=0" "step=any"}}</div>
+{{textarea .D.F "lines" "Ingredients in the order of weighing" "required" "class=code"}}
+<p class="hint">One line each: material code; quantity; unit (kg or g); percent allowed below; percent allowed above. Example: <code>SUGAR; 40; kg; 0.5; 1</code></p>
+{{if .D.Known}}<p class="hint">Saving makes a new version. Orders that are already planned keep the old one.</p>{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+<details><summary>Material codes</summary><ul class="codes">{{range .D.Materials}}<li>{{.Label}}</li>{{else}}<li>No materials yet.</li>{{end}}</ul></details>{{end}}

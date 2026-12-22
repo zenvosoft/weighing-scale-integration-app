@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Scales</h1>{{if can $ "supervisor"}}<div class="actions"><a class="button" href="/scales/new">Add scale</a></div>{{end}}</div>
+<div id="scales" data-refresh="3" class="board">{{range .D}}<section class="card {{.Kind}}"><h2><a href="/scales/{{.Scale.ID}}">{{.Scale.Label}}</a> {{badge .Kind .State}}</h2>{{template "display" .}}
+<p class="hint">{{if .Scale.Area}}{{.Scale.Area}}, {{end}}up to {{.Scale.Capacity}}, division {{.Scale.Division}}</p>{{if .Block}}<p class="notice">{{.Block}}</p>{{end}}</section>{{else}}<p class="empty">No scales yet.</p>{{end}}</div>{{end}}

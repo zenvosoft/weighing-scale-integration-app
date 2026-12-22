@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>Practice scale</h1>
+<p>A scale without a platform inside this application. Add a scale with the address below and try orders before you connect a real one.</p>
+{{if .D.On}}<div class="grid two"><section class="card"><h2>Connection</h2><dl class="facts"><dt>Address</dt><dd>{{.D.Address}}, reachable from this computer only</dd><dt>SI or S</dt><dd>answers in SICS</dd><dt>P</dt><dd>answers in the comma format</dd><dt>C</dt><dd>sends the comma format four times a second</dd></dl></section>
+<section class="card"><h2>Load</h2>{{if can $ "operator"}}<form method="post" action="/practice">{{csrf $}}{{input .D.F "kg" "On the scale, kg" "number" "required" "step=any"}}{{checkbox .D.F "moving" "Still moving"}}{{checkbox .D.F "over" "Overload"}}<button type="submit">Put on the scale</button></form>{{else}}<p>{{.D.Load.Kg}} kg</p>{{end}}</section></div>
+{{else}}<section class="card"><p class="empty">The practice scale is off. {{if can $ "supervisor"}}Give it a port in the <a href="/settings">settings</a>, for example 4305.{{else}}A production lead can turn it on in the settings.{{end}}</p></section>{{end}}{{end}}

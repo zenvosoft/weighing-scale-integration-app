@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>New order</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+{{if not .D.Recipes}}<p class="notice">There is no recipe in use yet. <a href="/recipes">Write one first.</a></p>{{end}}
+<div class="form-grid">{{input .D.F "number" "Number, empty for the next one" "text" "maxlength=20"}}{{choose .D.F "recipe_id" "Recipe" .D.Recipes "required"}}{{input .D.F "batch_kg" "Batch size, kg" "number" "required" "min=0" "step=any"}}{{input .D.F "due_on" "Due date" "date"}}{{input .D.F "note" "Note" "text" "maxlength=200"}}</div>
+<p class="hint">Quantity of each ingredient = quantity in the recipe × batch size ÷ batch size of the recipe. The order keeps its own copy, so later changes of the recipe do not change it.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/orders">Cancel</a></div></form>{{end}}
